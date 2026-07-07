@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Jap — Le Japon dans chaque bouchée | Restaurant Japonais Élancourt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+        :root {
+            --color-orange: #F25738;
+            --color-red: #F03232;
+            --color-black: #120101;
+            --color-dark-gray: #1a0808;
+            --color-light-gray: #fcf8f7;
+            --color-gray: #8a7e7d;
+            --color-white: #ffffff;
+            --font-primary: 'Outfit', sans-serif;
+            --font-accent: 'Playfair Display', serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.3);
+            --border-radius: 12px;
+        }
+
+        /* --- RESET & GLOBAL STYLES --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-black);
+            color: var(--color-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            font-family: var(--font-accent);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title span {
+            color: var(--color-orange);
+            font-style: italic;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-gray);
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: none;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-orange), var(--color-red));
+            color: var(--color-white);
+            box-shadow: 0 8px 24px rgba(242, 87, 56, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(242, 87, 56, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-white);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--color-orange);
+            background: rgba(242, 87, 56, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-dark-gray);
+            border: 2px solid var(--color-black);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-orange);
+        }
+
+        /* --- HEADER & NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            padding: 20px 0;
+        }
+
+        header.scrolled {
+            background: rgba(18, 1, 1, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-accent);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            background-color: var(--color-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px var(--color-red);
+            position: relative;
+        }
+
+        .logo-text-jp {
+            font-size: 0.8rem;
+            color: var(--color-white);
+            font-family: var(--font-primary);
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--color-orange);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.75);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-white);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-orange);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .halal-badge-nav {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(242, 87, 56, 0.3);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #4cd137;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .halal-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #4cd137;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #4cd137;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background-color: var(--color-white);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at 70% 30%, var(--color-dark-gray) 0%, var(--color-black) 70%);
+            padding-top: 100px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(242, 87, 56, 0.08) 0%, rgba(0,0,0,0) 70%);
+            top: -100px;
+            right: -100px;
+            z-index: 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 48px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tagline {
+            display: inline-block;
+            color: var(--color-orange);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-accent);
+            font-size: 4rem;
+            line-height: 1.15;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--color-white);
+            display: block;
+            font-size: 3.5rem;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            max-width: 580px;
+            font-weight: 300;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Artistic CSS Japanese Food Display Element */
+        .hero-art-display {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--color-dark-gray), #250505);
+            border: 4px solid rgba(242, 87, 56, 0.2);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-premium);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-art-circle-inner {
+            width: 85%;
+            height: 85%;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-art-sushi {
+            width: 140px;
+            height: 70px;
+            background: linear-gradient(to bottom, #ff7675 40%, #fff 40%);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            position: relative;
+            transform: rotate(-15deg);
+        }
+        .hero-art-sushi::before {
+            content: '';
+            position: absolute;
+            top: 38%;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .hero-badge-floating {
+            position: absolute;
+            bottom: 30px;
+            left: -20px;
+            background: rgba(18, 1, 1, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-premium);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-badge-icon {
+            width: 12px;
+            height: 12px;
+            background-color: var(--color-orange);
+            border-radius: 50%;
+        }
+
+        .hero-badge-text h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .hero-badge-text p {
+            font-size: 0.75rem;
+            color: var(--color-gray);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* --- CONCEPT SECTION --- */
+        .concept {
+            padding: 100px 0;
+            background-color: #170303;
+            position: relative;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 2rem;
+        }
+
+        .concept-card {
+            background-color: var(--color-black);
+            padding: 40px 32px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(242, 87, 56, 0.2);
+            box-shadow: var(--shadow-premium);
+        }
+
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--color-orange);
+            transition: var(--transition-smooth);
+        }
+
+        .concept-card:hover::before {
+            height: 100%;
+        }
+
+        .concept-icon {
+            font-size: 2.5rem;
+            color: var(--color-orange);
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .concept-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .concept-card p {
+            color: var(--color-gray);
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-section {
+            padding: 100px 0;
+            background-color: var(--color-black);
+        }
+
+        .menu-tabs-container {
+            overflow-x: auto;
+            white-space: nowrap;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .menu-tabs-container::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .menu-tabs {
+            display: inline-flex;
+            gap: 12px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: var(--color-dark-gray);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.7);
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .tab-btn:hover {
+            color: var(--color-white);
+            border-color: rgba(242, 87, 56, 0.3);
+        }
+
+        .tab-btn.active {
+            background: var(--color-orange);
+            color: var(--color-white);
+            border-color: var(--color-orange);
+            box-shadow: 0 4px 15px rgba(242, 87, 56, 0.3);
+        }
+
+        .menu-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .menu-content.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .menu-subsection-title {
+            font-family: var(--font-accent);
+            font-size: 1.6rem;
+            color: var(--color-orange);
+            margin: 2.5rem 0 1.5rem 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .menu-subsection-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px 40px;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.01);
+            border: 1px solid transparent;
+            transition: var(--transition-smooth);
+        }
+
+        .menu-item:hover {
+            background: rgba(255,255,255,0.03);
+            border-color: rgba(242, 87, 56, 0.1);
+            transform: translateX(4px);
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .menu-item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .menu-item-dots {
+            flex-grow: 1;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.15);
+            height: 1px;
+            margin: 0 4px;
+        }
+
+        .menu-item-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-orange);
+            white-space: nowrap;
+        }
+
+        .menu-item-desc {
+            font-size: 0.88rem;
+            color: var(--color-gray);
+            font-weight: 300;
+        }
+
+        .menu-note {
+            margin-top: 30px;
+            padding: 16px;
+            background: rgba(242, 87, 56, 0.05);
+            border-left: 3px solid var(--color-orange);
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* --- REVIEWS / TESTIMONIALS SECTION --- */
+        .reviews {
+            padding: 100px 0;
+            background-color: #170303;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--color-black);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            box-shadow: var(--shadow-premium);
+            position: relative;
+        }
+
+        .review-card::after {
+            content: "“";
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-family: var(--font-accent);
+            font-size: 5rem;
+            color: rgba(242, 87, 56, 0.1);
+            line-height: 1;
+        }
+
+        .stars {
+            color: #ffb142;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 4px;
+        }
+
+        .review-text {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 24px;
+            font-style: italic;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-orange), var(--color-red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--color-white);
+            font-size: 1.1rem;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .author-info p {
+            font-size: 0.8rem;
+            color: var(--color-gray);
+        }
+
+        .review-metrics {
+            margin-top: 12px;
+            display: flex;
+            gap: 16px;
+            font-size: 0.8rem;
+            color: var(--color-orange);
+            font-weight: 500;
+        }
+
+        /* --- CONTACT & INFO SECTION --- */
+        .contact-section {
+            padding: 100px 0;
+            background-color: var(--color-black);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 64px;
+        }
+
+        .info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 20px;
+        }
+
+        .info-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(242, 87, 56, 0.1);
+            border: 1px solid rgba(242, 87, 56, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-orange);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .info-text p, .info-text li {
+            color: var(--color-gray);
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        .hours-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .hours-list .highlight {
+            color: var(--color-white);
+            font-weight: 500;
+        }
+
+        /* Interactive Contact Form */
+        .contact-form-container {
+            background: #170303;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            box-shadow: var(--shadow-premium);
+        }
+
+        .contact-form-container h3 {
+            font-family: var(--font-accent);
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--color-black);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 18px;
+            border-radius: 8px;
+            color: var(--color-white);
+            font-family: var(--font-primary);
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-orange);
+            box-shadow: 0 0 10px rgba(242, 87, 56, 0.15);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0b0101;
+            padding: 60px 0 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 1fr;
+            gap: 48px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo-desc p {
+            color: var(--color-gray);
+            margin-top: 16px;
+            font-size: 0.95rem;
+            font-weight: 300;
+            max-width: 320px;
+        }
+
+        .footer-links h4, .footer-social h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .footer-links ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: var(--color-gray);
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-orange);
+            transform: translateX(4px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .social-btn:hover {
+            background: var(--color-orange);
+            color: var(--color-white);
+            border-color: var(--color-orange);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--color-gray);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3.2rem; }
+            .hero h1 span { font-size: 2.8rem; }
+            .concept-grid { grid-template-columns: repeat(2, 1fr); }
+            .menu-grid { grid-template-columns: 1fr; gap: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 400px;
+                height: 100vh;
+                background-color: rgba(18, 1, 1, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 40px;
+                transition: var(--transition-smooth);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+                z-index: 1000;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero h1 { font-size: 2.8rem; }
+            .hero h1 span { font-size: 2.4rem; }
+
+            .hero-description {
+                margin: 0 auto 30px auto;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .hero-art-display {
+                width: 300px;
+                height: 300px;
+            }
+
+            .concept-grid, .reviews-grid, .contact-grid, .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .nav-right .btn {
+                display: none; /* Hide standard nav button on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- HEADER / NAVIGATION --- -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#accueil" class="logo">
+                <img src="logo.jpg" alt="Le Jap" style="height: 80px; width: auto;">
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#accueil" class="nav-link active">Accueil</a>
+                <a href="#concept" class="nav-link">Concept</a>
+                <a href="#menu" class="nav-link">Menu</a>
+                <a href="#avis" class="nav-link">Avis</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-right">
+                <div class="halal-badge-nav">
+                    <div class="halal-dot"></div>Certifié Halal
+                </div>
+                <a href="#contact" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Commander</a>
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- --- HERO SECTION --- -->
+    <section class="hero" id="accueil">
+        <div class="container hero-grid">
+            <div class="hero-text-content">
+                <span class="hero-tagline">Le Japon dans chaque bouchée</span>
+                <h1>Le meilleur du Japon, <span>frais, généreux &amp; préparé à la commande.</span></h1>
+                <p class="hero-description">L'art culinaire japonais à travers des recettes authentiques, des produits ultra-frais et une expérience gourmande unique qui marquera vos esprits.</p>
+                <div class="hero-btns">
+                    <a href="#menu" class="btn btn-primary">Explorer le Menu</a>
+                    <a href="#contact" class="btn btn-outline">Nous Contacter</a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <div class="hero-art-display">
+                    <div class="hero-art-circle-inner">
+                        <div class="hero-art-sushi"></div>
+                        <p style="margin-top: 100px; font-family: var(--font-accent); font-size: 1.2rem; letter-spacing: 2px;">寿司</p>
+                    </div>
+                </div>
+                <div class="hero-badge-floating">
+                    <div class="hero-badge-icon"></div>
+                    <div class="hero-badge-text">
+                        <h4>100% Frais</h4>
+                        <p>Préparé minute par notre chef</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- CONCEPT SECTION --- -->
+    <section class="concept" id="concept">
+        <div class="container">
+            <h2 class="section-title">L'Art de la <span>Qualité</span></h2>
+            <p class="section-subtitle">Chaque jour, nous sélectionnons méticuleusement nos ingrédients pour vous offrir une immersion gustative nippone exceptionnelle et mémorable.</p>
+            
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <div class="concept-icon">🍣</div>
+                    <h3>Fraîcheur Absolue</h3>
+                    <p>Tous nos sushis, makis et rolls sont confectionnés à la main, uniquement sur commande, garantissant une fraîcheur et une texture parfaite.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">✨</div>
+                    <h3>Recettes Généreuses</h3>
+                    <p>Nous privilégions le goût avant tout. Nos pièces sont garnies généreusement pour un équilibre parfait des saveurs et un vrai plaisir en bouche.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">🌱</div>
+                    <h3>Garantie Halal</h3>
+                    <p>Pour la sérénité et le plaisir de tous nos clients, l'intégralité de nos viandes et préparations respecte rigoureusement les normes de la certification Halal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- MENU SECTION --- -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <h2 class="section-title">Notre <span>Carte Cuisine</span></h2>
+            <p class="section-subtitle">Découvrez notre large sélection de spécialités japonaises élaborées avec passion.</p>
+
+            <div class="menu-tabs-container">
+                <div class="menu-tabs">
+                    <button class="tab-btn active" onclick="openMenuTab(event, 'entrees')">Entrées &amp; Salades</button>
+                    <button class="tab-btn" onclick="openMenuTab(event, 'rolls')">Fresh Rolls</button>
+                    <button class="tab-btn" onclick="openMenuTab(event, 'special')">Special Rolls</button>
+                    <button class="tab-btn" onclick="openMenuTab(event, 'california')">California &amp; Maki</button>
+                    <button class="tab-btn" onclick="openMenuTab(event, 'sushis')">Sushis &amp; Yakitori</button>
+                    <button class="tab-btn" onclick="openMenuTab(event, 'formules')">Formules &amp; Menus</button>
+                    <button class="tab-btn" onclick="openMenuTab(event, 'plats')">Plats Chauds</button>
+                    <button class="tab-btn" onclick="openMenuTab(event, 'pokes')">Pokes &amp; Desserts</button>
+                </div>
+            </div>
+
+            <!-- TAB 1: ENTREES -->
+            <div id="entrees" class="menu-content active">
+                <div class="menu-subsection-title">Riz &amp; Soupes (riz au choix chaud ou froid, pour commencer en douceur)</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Riz Nature</span><div class="menu-item-dots"></div><span class="menu-item-price">3,00 €</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Riz Vinaigré</span><div class="menu-item-dots"></div><span class="menu-item-price">3,00 €</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Soupe Miso</span><div class="menu-item-dots"></div><span class="menu-item-price">3,00 €</span></div>
+                    </div>
+                </div>
+
+                <div class="menu-subsection-title">Salades (chou, concombre &amp; avocat)</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Salade de Chou</span><div class="menu-item-dots"></div><span class="menu-item-price">3,00 €</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Salade de Chou-Crevettes</span><div class="menu-item-dots"></div><span class="menu-item-price">7,90 €</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Salade de Chou-Saumon</span><div class="menu-item-dots"></div><span class="menu-item-price">7,90 €</span></div>
+                    </div>
+                </div>
+
+                <div class="menu-subsection-title">Tartare de Riz (garni de dés d'avocat &amp; lamelles d'omelette)</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Saumon Cru</span><div class="menu-item-dots"></div><span class="menu-item-price">8,50 €</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Saumon Cuit</span><div class="menu-item-dots"></div><span class="menu-item-price">8,50 €</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Thon Cru</span><div class="menu-item-dots"></div><span class="menu-item-price">8,50 €</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Poulet Mayo</span><div class="menu-item-dots"></div><span class="menu-item-price">8,50 €</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Crevette Mayo</span><div class="menu-item-dots"></div><span class="menu-item-price">8,50 €</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: ROLLS -->
+            <div id="rolls" class="menu-content">
+                <div class="menu-subsection-title">Green (entouré d'aneth, servis par 6)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Avocat Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Thon Cuit Mayo</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette Kiri</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">6,70 €</span></div></div>
+                </div>
+
+                <div class="menu-subsection-title">Verdi (enroulé d'une feuille de salade, servi par 6)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Avocat <small>(+ menthe &amp; coriandre)</small></span><div class="menu-item-dots"></div><span class="menu-item-price">5,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Thon Avocat <small>(+ menthe &amp; coriandre)</small></span><div class="menu-item-dots"></div><span class="menu-item-price">5,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette Avocat <small>(+ menthe &amp; coriandre)</small></span><div class="menu-item-dots"></div><span class="menu-item-price">5,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Poulet Olives Mayo</span><div class="menu-item-dots"></div><span class="menu-item-price">5,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Avocat Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">5,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Avocat Concombres</span><div class="menu-item-dots"></div><span class="menu-item-price">5,90 €</span></div></div>
+                </div>
+
+                <div class="menu-subsection-title">Dori (entouré d'œufs de capelan, servi par 6)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,70 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette Samouraï Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,70 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Surimi Mayo Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,70 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Thon Cuit Mayo Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,70 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette Tempura Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">6,90 €</span></div></div>
+                </div>
+
+                <div class="menu-subsection-title">Yuki (entouré de riz vinaigré, servi par 6)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Avocat Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">5,00 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,50 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Poulet Mayo</span><div class="menu-item-dots"></div><span class="menu-item-price">5,50 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">5,50 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Surimi Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,50 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Kiri Surimi</span><div class="menu-item-dots"></div><span class="menu-item-price">6,50 €</span></div></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: SPECIAL ROLLS -->
+            <div id="special" class="menu-content">
+                <div class="menu-subsection-title">Eggi (enroulé d'une feuille d'omelette, servi par 6)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Concombre Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Avocat Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,70 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Poulet Mayo</span><div class="menu-item-dots"></div><span class="menu-item-price">5,70 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">5,70 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Poulet Samouraï Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Thon Cuit Samouraï Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Poulet Samouraï Poivrons</span><div class="menu-item-dots"></div><span class="menu-item-price">5,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Poulet Tempura Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">6,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette Tempura Samouraï Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">6,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette Tempura Tartare</span><div class="menu-item-dots"></div><span class="menu-item-price">6,90 €</span></div></div>
+                </div>
+
+                <div class="menu-subsection-title">Jap Roll's (enroulé d'une tranche de saumon cru, servi par 6)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">7,00 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Boursin</span><div class="menu-item-dots"></div><span class="menu-item-price">7,00 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Concombre</span><div class="menu-item-dots"></div><span class="menu-item-price">7,00 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">7,00 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Avocat Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">7,00 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Braisé Avocat Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">7,00 €</span></div></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: CALIFORNIA -->
+            <div id="california" class="menu-content">
+                <div class="menu-subsection-title">California Dinde (servis par 6)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Boursin</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Concombre</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Kiri Surimi</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Chicken Spicy</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                </div>
+
+                <div class="menu-subsection-title">California Cheese (enroulés d'une tranche de cheddar, par 6)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Boursin</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Concombre</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Kiri Surimi</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Dinde</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette Kiri</span><div class="menu-item-dots"></div><span class="menu-item-price">5,20 €</span></div></div>
+                </div>
+
+                <div class="menu-subsection-title">California (entouré de graines de sésame, par 6)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Concombre Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,50 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Avocat Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">5,50 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,80 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Thon Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,00 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Poulet Mayo</span><div class="menu-item-dots"></div><span class="menu-item-price">5,80 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">5,80 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Surimi Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,80 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Poulet Samouraï Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,80 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Cuit Samouraï Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,80 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Thon Cuit Mayo Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,80 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Poulet Samouraï Poivrons</span><div class="menu-item-dots"></div><span class="menu-item-price">5,80 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">6,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Poulet Tempura Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">6,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette Tempura Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">6,90 €</span></div></div>
+                </div>
+
+                <div class="menu-subsection-title">Maki (enroulé d'une feuille d'algue, par 6)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Concombre / Kiri / Saumon</span><div class="menu-item-dots"></div><span class="menu-item-price">4,00 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Surimi / Concombre Kiri</span><div class="menu-item-dots"></div><span class="menu-item-price">4,50 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette Kiri / Saumon Kiri / Thon / Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">5,00 €</span></div></div>
+                </div>
+
+                <div class="menu-subsection-title">Crispy (enroulé d'oignons frits, par 6)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Avocat / Saumon Cheese / Avocat Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">5,70 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Poulet Samouraï Poivrons</span><div class="menu-item-dots"></div><span class="menu-item-price">5,70 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette Tempura Avocat / Poulet Tempura Avocat</span><div class="menu-item-dots"></div><span class="menu-item-price">6,90 €</span></div></div>
+                </div>
+            </div>
+
+            <!-- TAB 5: SUSHIS -->
+            <div id="sushis" class="menu-content">
+                <div class="menu-subsection-title">Sushi (sauce recommandée: salée, par 2)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon</span><div class="menu-item-dots"></div><span class="menu-item-price">3,80 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Thon</span><div class="menu-item-dots"></div><span class="menu-item-price">4,50 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Crevette</span><div class="menu-item-dots"></div><span class="menu-item-price">4,30 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Cheese</span><div class="menu-item-dots"></div><span class="menu-item-price">4,80 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon Braisé / Crevette Tempura</span><div class="menu-item-dots"></div><span class="menu-item-price">5,00 €</span></div></div>
+                </div>
+
+                <div class="menu-subsection-title">Sashimi &amp; Chirashi</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Sashimi Saumon Cru <small>(x12)</small></span><div class="menu-item-dots"></div><span class="menu-item-price">13,00 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Sashimi Mixte (Thon &amp; Saumon) <small>(x12)</small></span><div class="menu-item-dots"></div><span class="menu-item-price">14,00 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Sashimi Thon Cru <small>(x12)</small></span><div class="menu-item-dots"></div><span class="menu-item-price">15,00 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Chirashi Saumon Cru</span><div class="menu-item-dots"></div><span class="menu-item-price">13,00 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Chirashi Mixte / Thon Cru</span><div class="menu-item-dots"></div><span class="menu-item-price">14,00 € / 15,00 €</span></div></div>
+                </div>
+
+                <div class="menu-subsection-title">Brochettes Yakitori (par 2, sauce soja sucrée incluse)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Saumon / Blanc de Poulet / Boulettes Poulet</span><div class="menu-item-dots"></div><span class="menu-item-price">5,50 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Bœuf Fromage / Thon / Crevettes</span><div class="menu-item-dots"></div><span class="menu-item-price">5,50 €</span></div></div>
+                </div>
+            </div>
+
+            <!-- TAB 6: FORMULES -->
+            <div id="formules" class="menu-content">
+                <div class="menu-subsection-title">Nos Formules Incontournables (non modifiables)</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 1 (12 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">10,00 €</span></div>
+                        <p class="menu-item-desc">6 California saumon avocat, 6 California concombre avocat</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 2 (12 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">11,00 €</span></div>
+                        <p class="menu-item-desc">6 Maki saumon, 4 Sashimi saumon, 2 Sushi saumon</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 3 (18 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">11,00 €</span></div>
+                        <p class="menu-item-desc">6 Maki cheese, 6 Maki saumon, 6 Maki concombre</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 4 (18 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">12,00 €</span></div>
+                        <p class="menu-item-desc">6 California poulet samouraï avocat, 6 California dinde cheese, 6 Maki saumon</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 5 (9 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">11,50 €</span></div>
+                        <p class="menu-item-desc">2 brochettes au choix, 6 California au choix, 1 riz vinaigré</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 6 (10 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">15,00 €</span></div>
+                        <p class="menu-item-desc">10 Sushi saumon</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 7 (8 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">10,00 €</span></div>
+                        <p class="menu-item-desc">6 Crispy saumon cheese, 2 Sushi saumon braisé</p>
+                    </div>
+					<div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 8 (18 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">13,00 €</span></div>
+                        <p class="menu-item-desc">6 California saumon avocat, 6 California poulet mayo, 6 Maki crevette kiri</p>
+                    </div>
+					<div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 9 (5 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">13,00 €</span></div>
+                        <p class="menu-item-desc">1 Yakitori boulettes de poulet, 2 Yakitori blanc de poulet, 2 Yakitori Boeuf fromage</p>
+                    </div>
+					<div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 10 (5 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">13,00 €</span></div>
+                        <p class="menu-item-desc">1 Yakitori thon, 2 Yakitori crevettes, 2 Yakitori saumon</p>
+                    </div>
+					<div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 11 (18 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">15,00 €</span></div>
+                        <p class="menu-item-desc">6 California cheese boursin, 6 Verdi saumon avocat (+ menthe et coriandre), 6 Dori crevette samouraï avocat</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 12 (11 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">18,00 €</span></div>
+                        <p class="menu-item-desc">2 Sushi saumon cheese, 6 California saumon avocat, 1 Yakitori bœuf fromage, 1 Yakitori blanc de poulet, 1 Yakitori boulettes de poulet</p>
+                    </div>
+					<div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">FORMULE 13 (14 pcs)</span><div class="menu-item-dots"></div><span class="menu-item-price">16,00 €</span></div>
+                        <p class="menu-item-desc">6 Eggi poulet samouraï avocat, 6 Eggi poulet samouraï poivrons, 1 Yakitori blanc de poulet, 1 Yakitori boulettes de poulet</p>
+                    </div>
+                </div>
+                <div class="menu-note">💡 <strong>Pour 1,50 € de plus :</strong> Ajoutez 1 Riz, 1 Salade ou 1 Soupe Miso pour compléter votre formule !</div>
+
+                <div class="menu-subsection-title">Grands Plateaux Partage (Menus de 2 à 9 personnes)</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">JAP ONE (39 pièces + 3 entrées)</span><div class="menu-item-dots"></div><span class="menu-item-price">37,00 €</span></div>
+                        <p class="menu-item-desc">Idéal 2-4 pers. 6 California saumon avocat, 6 Crispy poulet samouraï, 6 California cheese boursin, 6 Verdi avocat cheese, 6 California dinde, 6 Maki saumon, 3 Sushi saumon, 3 Salades de chou + 2 boissons.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">JAP DUO (48 pièces + 5 entrées)</span><div class="menu-item-dots"></div><span class="menu-item-price">55,00 €</span></div>
+                        <p class="menu-item-desc">Idéal 3-5 pers. 6 Green avocat cheese, 6 California dinde boursin, 6 Yuki poulet mayo, 6 Jap cheese, 6 Maki crevette kiri, 6 California poulet samouraï, 6 Eggi poulet, 6 Verdi saumon, 3 Salades, 2 Riz vinaigré + Bouteille 1.5L.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">JAP TRIO (60 pièces + 6 entrées)</span><div class="menu-item-dots"></div><span class="menu-item-price">75,00 €</span></div>
+                        <p class="menu-item-desc">Idéal pour 6-9 pers. 4 Sushis saumon, 4 Sushis thon, 4 Sushis saumon braisé, 6 Maki saumon, 6 Maki.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 7: PLATS CHAUDS -->
+            <div id="plats" class="menu-content">
+                <div class="menu-subsection-title">Nems, Samoussas &amp; Tex-Mex (servis par 4 avec sauce aigre-douce)</div>
+                <div class="menu-grid">
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Nems Poulet ou Crevette (x6)</span><div class="menu-item-dots"></div><span class="menu-item-price">4,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Samoussas Poulet ou Crevette (x6)</span><div class="menu-item-dots"></div><span class="menu-item-price">5,50 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Nuggets (x6) / Ailes de Poulet (x6) / Jalapenos (x5)</span><div class="menu-item-dots"></div><span class="menu-item-price">5,50 € - 5,90 €</span></div></div>
+                    <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Mozza Sticks (x5) / Tempura (x4)</span><div class="menu-item-dots"></div><span class="menu-item-price">6,00 € / 6,20 €</span></div></div>
+                </div>
+
+                <div class="menu-subsection-title">Woks &amp; Riz Sautés Géants (Portions généreuses cuisinées minute)</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Riz Cantonais Spécial (~500g)</span><div class="menu-item-dots"></div><span class="menu-item-price">8,90 €</span></div>
+                        <p class="menu-item-desc">Garniture au choix : Poulet, Crevettes, Thon, Lardons, Saumon cuit, Chicken mariné, Bœuf ou Légumes.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Nouilles Sautées Maison (~700g)</span><div class="menu-item-dots"></div><span class="menu-item-price">8,90 €</span></div>
+                        <p class="menu-item-desc">Salade et carottes fraîches. Options : Chicken, Crevettes, Bœuf, Thon cuit, Chicken mariné, Saumon cuit ou Légumes.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Pad'Thai Authentique (~800g)</span><div class="menu-item-dots"></div><span class="menu-item-price">10,90 €</span></div>
+                        <p class="menu-item-desc">Cuisiné avec oignons, poivrons croquants. Options : Chicken, Chicken mariné, Crevette, Bœuf sauté, Thon cuit ou Saumon.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 8: POKES -->
+            <div id="pokes" class="menu-content">
+                <div class="menu-subsection-title">Nos Poke Bouls Signature</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Poke Bowl Saumon</span><div class="menu-item-dots"></div><span class="menu-item-price">12,90 €</span></div>
+                        <p class="menu-item-desc">Riz vinaigré, saumon cru de qualité supérieure, avocat, mangue, concombre et radis.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Poke Bowl Crevette</span><div class="menu-item-dots"></div><span class="menu-item-price">12,90 €</span></div>
+                        <p class="menu-item-desc">Riz vinaigré, crevettes, avocat, tomate cerise, chou blancs oignons frits.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Poke Bowl Poulet</span><div class="menu-item-dots"></div><span class="menu-item-price">12,90 €</span></div>
+                        <p class="menu-item-desc">Riz vinaigré, poulet mayo, avocat, concombre, olive et tomate cerise</p>
+                    </div>
+					<div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Poke Bowl Thon cuit</span><div class="menu-item-dots"></div><span class="menu-item-price">12,90 €</span></div>
+                        <p class="menu-item-desc">Riz vinaigré, thon suit mayo épicé, avocat, oignons frits, concombre et poivrons</p>
+                    </div>
+					<div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Poke Bowl Crevette Dynamite</span><div class="menu-item-dots"></div><span class="menu-item-price">13,90 €</span></div>
+                        <p class="menu-item-desc">Riz vinaigré, crevette dynamite, avocat, poivron , ananas, oignons frits</p>
+                    </div>
+                </div>
+
+                <div class="menu-subsection-title">Desserts &amp; Douceurs Sucrées</div>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Yuki Sucrés Spéciaux (x6)</span><div class="menu-item-dots"></div><span class="menu-item-price">4,50 € - 5,50 €</span></div>
+                        <p class="menu-item-desc">Choco-Fraise, Choco-Banane, Choco-Nutella, Choco-Poire, Choco Blanc-Poire ou Choco Blanc-Fraise.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Tiramisu Fait Maison</span><div class="menu-item-dots"></div><span class="menu-item-price">3,00 €</span></div>
+                    </div>
+					<div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Salades de fruits/ Cheesecake</span><div class="menu-item-dots"></div><span class="menu-item-price">2,00€ / 3,00 €</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-header"><span class="menu-item-name">Pot de Glace Häagen-Dazs</span><div class="menu-item-dots"></div><span class="menu-item-price">3,00 € / 6,50 €</span></div>
+                        <p class="menu-item-desc">Disponible en formats conviviaux de 100ml et 500ml.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- --- REVIEWS / TESTIMONIALS SECTION --- -->
+    <section class="reviews" id="avis">
+        <div class="container">
+            <h2 class="section-title">Ce que Disent nos <span>Clients</span></h2>
+            <p class="section-subtitle">La satisfaction de nos convives est notre plus belle récompense. Découvrez leurs témoignages.</p>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">J’adore ce restaurant de sushi ! Franchement, je deviens complètement accro 😄 J’y mange presque un jour sur deux tellement c’est bon. Les produits sont frais, les saveurs au top, et le service est toujours agréable. C’est devenu mon adresse incontournable.</p>
+                    <div class="review-author">
+                        <div class="author-avatar">JE</div>
+                        <div class="author-info">
+                            <h4>Jad Elayoubi</h4>
+                            <p>Client Régulier (Avis Google)</p>
+                        </div>
+                    </div>
+                    <div class="review-metrics">Cuisine: 5/5 • Service: 5/5 • Ambiance: 5/5</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review-text">Le Jap à Élancourt est une véritable pépite pour tous les amoureux de cuisine japonaise. Chaque plat est préparé avec soin, frais et savoureux, avec des sushis et makis généreusement garnis. Le service est chaleureux, attentionné et rapide.</p>
+                    <div class="review-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <h4>Amelie</h4>
+                            <p>Critique Gastronomique Locale</p>
+                        </div>
+                    </div>
+                    <div class="review-metrics">Cuisine: 5/5 • Service: 5/5 • Ambiance: 5/5</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- CONTACT, HOURS & MAP SECTION --- -->
+    <section class="contact-section" id="contact">
+        <div class="container contact-grid">
+            <div class="info-panel">
+                <div>
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 10px;">Nous <span>Trouver</span></h2>
+                    <p style="color: var(--color-gray); font-weight:300;">Passez commande par téléphone ou venez nous rendre visite directement à Élancourt.</p>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <h3>Adresse Principale</h3>
+                        <p>14 Rue de Liège, 78990 Élancourt, France</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div class="info-text">
+                        <h3>Téléphone &amp; Commandes</h3>
+                        <p style="font-size: 1.3rem; font-weight:700; color: var(--color-orange);">01 34 82 90 28</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">🕒</div>
+                    <div class="info-text">
+                        <h3>Horaires d'Ouverture</h3>
+                        <ul class="hours-list">
+                            <li><span>Lundi :</span> <span class="highlight" style="color: var(--color-red);">Fermé</span></li>
+                            <li><span>Mardi à Jeudi :</span> <span class="highlight">11h30–14h30 / 18h30–23h00</span></li>
+                            <li><span>Vendredi à Dimanche :</span> <span class="highlight">18h30–23h30</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+                <h3>Envoyer un Message</h3>
+                <form id="restaurantContactForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label">Nom Complet</label>
+                        <input type="text" class="form-control" placeholder="Ex: Jean Dupont" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Adresse Email</label>
+                        <input type="email" class="form-control" placeholder="Ex: contact@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Votre Message ou Demande de réservation</label>
+                        <textarea class="form-control" placeholder="Écrivez votre message ici..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer la demande</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- FOOTER --- -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo-desc">
+                    <a href="#accueil" class="logo">
+                        <img src="logo.jpg" alt="Le Jap" style="height: 80px; width: auto;">
+                    </a>
+                    <p>Découvrez la finesse de la gastronomie japonaise traditionnelle et contemporaine à Élancourt. Cuisine authentique 100% Halal.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#concept">Concept</a></li>
+                        <li><a href="#menu">Notre Carte</a></li>
+                        <li><a href="#avis">Avis Clients</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Suivez l'Aventure</h4>
+                    <p style="color: var(--color-gray); font-size: 0.9rem; margin-bottom: 15px;">Suivez-nous pour découvrir nos nouveautés et coulisses.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-btn">📸 @lenneroli.paris</a>
+                        <a href="#" class="social-btn">📱 @le-jap-restau</a>
+                        <a href="#" class="social-btn">👻 lejap-restau</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Le Jap Restaurant. Tous droits réservés.</p>
+                <p>📍 14 Rue de Liège, Élancourt | 📧 contact@lenneroli.fr</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script>
+        // Sticky Header & Active Link Tracking on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Simple Active link indicator update
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Mobile Menu Toggle Menu Navigation
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Dynamic Interactive Menu Tabs Switcher
+        function openMenuTab(evt, tabId) {
+            // Hide all menu elements
+            const menuContents = document.querySelectorAll('.menu-content');
+            menuContents.forEach(content => {
+                content.classList.remove('active');
+                content.style.display = 'none';
+            });
+
+            // Remove active style from buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+
+            // Show current tab with smooth transition
+            const activeContent = document.getElementById(tabId);
+            activeContent.style.display = 'block';
+            setTimeout(() => {
+                activeContent.classList.add('active');
+            }, 10);
+
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Contact Form Custom Submission Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert("Merci pour votre message ! L'équipe du restaurant Le Jap vous recontactera très rapidement.");
+            document.getElementById('restaurantContactForm').reset();
+        }
+    </script>
+</body>
+</html>
